@@ -1,0 +1,10 @@
+'use strict';
+(()=>{const d=$('realVoiceDialog'),s=$('realVoiceStatus'),sel=$('realVoiceSelect'),install=$('realVoiceInstall');let timer=null;
+ function show(r){s.textContent=r.error?r.error:(r.installed?'Kokoro neural voices installed • local only':r.progress);install.disabled=r.running||r.installed;install.textContent=r.running?'Installing…':r.installed?'Voice pack installed':'Download & install free voice pack';$('realVoicePreview').disabled=!r.installed;$('realVoiceApply').disabled=!r.installed;const old=sel.value;sel.replaceChildren();for(const [id,label] of Object.entries(r.voices))sel.append(new Option(label,id));const cur=old||state?.profile?.voice_id;if(Object.hasOwn(r.voices,cur))sel.value=cur;else sel.value='kokoro:am_michael';}
+ async function refreshPack(){try{show(await api('voicepack/status'))}catch(e){s.textContent=e.message}}
+ $('realVoiceOpen').onclick=()=>{d.showModal();$('realVoiceSpeed').value=state?.profile?.voice_speed||1.0;$('realVoiceSpeedLabel').textContent=Number($('realVoiceSpeed').value).toFixed(2)+'×';refreshPack();if(!timer)timer=setInterval(refreshPack,1500)};d.addEventListener('close',()=>{if(timer){clearInterval(timer);timer=null}});
+ $('realVoiceSpeed').oninput=()=>{$('realVoiceSpeedLabel').textContent=Number($('realVoiceSpeed').value).toFixed(2)+'×'};
+ install.onclick=async()=>{if(!confirm('Download and install free Kokoro neural voice pack? About 340 MB of model files plus dependencies; allow 1.5 GB free. No paid API. Keep Freddy open until it finishes.'))return;try{show(await api('voicepack/install',{confirm:true}))}catch(e){s.textContent=e.message}};
+ $('realVoiceApply').onclick=async()=>{try{state=await api('voicepack/select',{voice:sel.value,speed:Number($('realVoiceSpeed').value)});renderNav();renderChat();s.textContent='Saved! Freddy now uses '+sel.selectedOptions[0].textContent+'.';}catch(e){s.textContent=e.message}};
+ $('realVoicePreview').onclick=()=>{let selected=sel.value,speed=Number($('realVoiceSpeed').value);d.close();speak($('realVoicePhrase').value.trim().slice(0,500)||'Hello everyone! Welcome to the stream.',{voice_id:selected,speed}).catch(e=>status(e.message))};
+})();

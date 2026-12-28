@@ -1,0 +1,157 @@
+.cohost-stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:960px;margin:12px auto;color:#e2ecfa;font-family:system-ui,sans-serif;text-align:left}
+.cohost-tile{min-width:0;border:1px solid #30546a;background:#0d1521;border-radius:15px;overflow:hidden;opacity:.82;transition:opacity .18s,border-color .18s,box-shadow .18s}
+.cohost-tile.nova{border-color:#573d77}.cohost-tile.active{opacity:1;border-color:#58e5dd;box-shadow:0 0 20px #45e8df50}.cohost-tile.nova.active{border-color:#c68dff;box-shadow:0 0 20px #ad73fc55}
+.cohost-portrait{position:relative;aspect-ratio:1;overflow:hidden;background:#171a22}.cohost-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cohost-portrait .cohost-talk{opacity:0;transition:opacity .045s linear}.cohost-tile.talking .cohost-talk{opacity:1}
+.cohost-nameplate{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:10px 12px}.cohost-nameplate strong{font-size:clamp(15px,2.5vw,24px);font-weight:750}.cohost-nameplate small{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:#a0aec0}
+.cohost-tile.active .cohost-nameplate small{color:#65f0e5}.cohost-tile.nova.active .cohost-nameplate small{color:#dbb6ff}
+.cohost-caption{grid-column:1/-1;background:#0d1521;border:1px solid #253443;border-radius:10px;min-height:51px;padding:12px;color:#f7fbff;line-height:1.35;font-size:clamp(14px,2vw,23px);overflow-wrap:anywhere;text-align:center}
+.cohost-overlay-page{margin:0;background:#090e18;color:#e7f2ff;font-family:system-ui,sans-serif;min-height:100vh;display:grid;place-items:center}
+.cohost-overlay-shell{width:min(96vw,calc((100vh - 120px)*1.9),1000px);padding:12px;box-sizing:border-box}
+.cohost-header{display:flex;justify-content:space-between;align-items:center;gap:10px;letter-spacing:.18em;font-size:clamp(10px,1.5vw,16px);font-weight:800;color:#76d3ee}
+.cohost-overlay-page .cohost-caption{min-height:48px}
+@media(max-width:440px){.cohost-stage{gap:7px}.cohost-nameplate{padding:7px}.cohost-nameplate small{font-size:9px}.cohost-caption{padding:8px}}
+.cohost-stage.count-1{grid-template-columns:minmax(0,1fr);max-width:410px}.cohost-stage.count-3,.cohost-stage.count-5,.cohost-stage.count-6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cohost-stage.count-4{grid-template-columns:repeat(2,minmax(0,1fr));max-width:650px}
+.cohost-stage.count-4 .cohost-portrait,.cohost-stage.count-5 .cohost-portrait,.cohost-stage.count-6 .cohost-portrait{aspect-ratio:1.22}
+.cohost-tile[hidden]{display:none!important}.cohost-tile.dylan{border-color:#765b3c}.cohost-tile.riley{border-color:#3b5f88}.cohost-tile.byte{border-color:#337c86}.cohost-tile.maple{border-color:#7a4444}
+.cohost-tile.dylan.active{box-shadow:0 0 20px #e1ae6270;border-color:#e0b064}.cohost-tile.riley.active{box-shadow:0 0 20px #73aeff55;border-color:#95c0ff}.cohost-tile.maple.active{box-shadow:0 0 20px #ed7b7455;border-color:#ff968e}
+.avatar-roster-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+.avatar-choice{min-width:0;border:1px solid var(--border);border-radius:8px;padding:8px;background:#0b1826}
+.avatar-choice>label:first-child{display:flex;align-items:center;gap:6px;font-size:11px;margin:0 0 8px;line-height:1.15}
+.avatar-choice img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid var(--border)}
+.avatar-choice label{display:block;font-size:11px}.avatar-choice label input{width:auto;flex-shrink:0}.avatar-choice select{width:100%;font-size:11px;padding:6px}.avatar-choice button{font-size:11px;width:100%;margin-top:5px}
+.cohost-overlay-page[data-roster-count="4"] .cohost-overlay-shell{width:min(94vw,calc((100vh - 165px)*1.1),720px)}
+.cohost-overlay-page[data-roster-count="5"] .cohost-overlay-shell,.cohost-overlay-page[data-roster-count="6"] .cohost-overlay-shell{width:min(96vw,calc((100vh - 165px)*1.68),1200px)}
+.cohost-overlay-page[data-roster-count="4"] .cohost-nameplate,.cohost-overlay-page[data-roster-count="5"] .cohost-nameplate,.cohost-overlay-page[data-roster-count="6"] .cohost-nameplate{padding:6px 9px}
+@media(max-width:600px){.avatar-roster-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.cohost-nameplate{flex-direction:column;align-items:flex-start;gap:3px}.cohost-nameplate strong{font-size:14px}.cohost-nameplate small{font-size:8px}.cohost-stage.count-3,.cohost-stage.count-5,.cohost-stage.count-6{gap:5px}}
+.avatar-choice input[type=range]{width:100%;margin:4px 0;accent-color:var(--accent)}
+
+/* Rev50: registered facial layers and restrained live-presenter motion.
+   The idle portrait anchors the face; only the mouth and eye regions blend. */
+.cohost-tile{--jaw:0;--rounded:0;--mouth-y:55%;--eye-y:35%;--align-scale:.85;--align-x:0%;--align-y:-5%;--blink-period:6.1s;--blink-delay:-1.2s;--drift-period:8s}
+.cohost-tile.alex{--mouth-y:53%;--eye-y:34%;--align-scale:.83;--align-x:-1%;--align-y:-7%;--blink-period:6.2s;--blink-delay:-1.1s}
+.cohost-tile.nova{--mouth-y:55%;--eye-y:37%;--align-scale:.86;--align-x:0%;--align-y:-5%;--blink-period:5.3s;--blink-delay:-3.1s;--drift-period:9s}
+.cohost-tile.dylan{--mouth-y:57%;--eye-y:38%;--align-scale:.89;--align-x:0%;--align-y:-3.6%;--blink-period:7.1s;--blink-delay:-2.8s;--drift-period:10s}
+.cohost-tile.riley{--mouth-y:59%;--eye-y:36%;--align-scale:.90;--align-x:-1%;--align-y:-2.3%;--blink-period:5.9s;--blink-delay:-4.7s;--drift-period:7.8s}
+.cohost-tile.byte{--mouth-y:61%;--eye-y:43%;--align-scale:.85;--align-x:0%;--align-y:-1%;--blink-period:7.4s;--blink-delay:-4.1s;--drift-period:9.7s}
+.cohost-tile.maple{--mouth-y:64%;--eye-y:30%;--align-scale:.91;--align-x:0%;--align-y:-1.8%;--blink-period:6.5s;--blink-delay:-5s;--drift-period:8.8s}
+.cohost-portrait .cohost-motion{position:absolute;width:100%;aspect-ratio:1;left:0;top:50%;transform:translateY(-50%) scale(1.015);transform-origin:50% 53%;animation:cohost-breathe var(--drift-period) ease-in-out infinite;will-change:transform}
+.cohost-portrait .cohost-pose{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cohost-portrait .cohost-pose img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.cohost-portrait .cohost-talk-layer,.cohost-portrait .cohost-rounded-layer{mask-image:radial-gradient(ellipse 31% 23% at 50% var(--mouth-y),black 52%,black 67%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 31% 23% at 50% var(--mouth-y),black 52%,black 67%,transparent 100%);transition:opacity .065s linear;will-change:opacity}
+.cohost-portrait .cohost-talk-layer{opacity:calc(var(--jaw) * (1 - var(--rounded)))}.cohost-portrait .cohost-rounded-layer{opacity:calc(var(--jaw) * var(--rounded))}
+.cohost-portrait .cohost-rounded-layer img,.cohost-portrait .cohost-blink-layer img{transform-origin:50% 50%;transform:translate(var(--align-x),var(--align-y)) scale(var(--align-scale))}
+.cohost-portrait .cohost-blink-layer{opacity:0;mask-image:radial-gradient(ellipse 30% 12% at 50% var(--eye-y),black 60%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 30% 12% at 50% var(--eye-y),black 60%,transparent 100%);animation:cohost-blinking var(--blink-period) var(--blink-delay) linear infinite;will-change:opacity}
+.cohost-tile.speaking-motion .cohost-motion{animation-name:cohost-speaking;animation-duration:5.8s}.cohost-tile.paused-motion .cohost-talk-layer,.cohost-tile.paused-motion .cohost-rounded-layer{opacity:0}
+@keyframes cohost-blinking{0%,31%,34%,73%,76%,100%{opacity:0}32.3%,33%,74.2%,75%{opacity:1}}
+@keyframes cohost-breathe{0%,100%{transform:translateY(-50%) scale(1.015)}50%{transform:translateY(-50.4%) scale(1.025)}}
+@keyframes cohost-speaking{0%,100%{transform:translateY(-50%) rotate(-.32deg) scale(1.025)}28%{transform:translate(.35%,-50.6%) rotate(.25deg) scale(1.035)}54%{transform:translateY(-49.8%) rotate(0deg) scale(1.022)}77%{transform:translate(-.3%,-50.3%) rotate(-.18deg) scale(1.03)}}
+@media(prefers-reduced-motion:reduce){.cohost-portrait .cohost-motion,.cohost-portrait .cohost-blink-layer{animation:none!important}.cohost-portrait .cohost-talk-layer,.cohost-portrait .cohost-rounded-layer{transition:none!important}}
+/* Rev51: custom presentation. Only controlled colours, dimensions and layout
+   values are supplied by the owner designer; no remote images or scripts. */
+.overlay-designer{padding:12px;margin:12px 0;border:1px solid var(--border);border-radius:12px;background:#0b1725}
+.overlay-design-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px;margin:12px 0}
+.overlay-design-grid label{min-width:0;font-size:12px;line-height:1.4}
+.overlay-design-grid input:not([type=checkbox]),.overlay-design-grid select{width:100%;min-width:0}
+.overlay-design-grid input[type=color]{height:36px;padding:3px;cursor:pointer}
+.overlay-design-grid input[type=range]{accent-color:var(--accent)}
+@media(max-width:600px){.overlay-design-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cohost-stage[data-theme]{grid-template-columns:repeat(var(--overlay-cols,2),minmax(0,1fr));gap:var(--overlay-gap,12px);max-width:960px;color:var(--overlay-text,#f4f9ff);margin:10px auto}
+.cohost-stage[data-theme] .cohost-tile{border-radius:var(--overlay-radius,18px);border:1px solid color-mix(in srgb,var(--overlay-accent) 40%,var(--overlay-card));background:var(--overlay-card);opacity:.9;box-shadow:none}
+.cohost-stage[data-theme] .cohost-tile.active{opacity:1;border-color:var(--overlay-accent);box-shadow:0 0 16px color-mix(in srgb,var(--overlay-accent) 48%,transparent)}
+.cohost-stage[data-theme] .cohost-portrait{aspect-ratio:1}
+.cohost-stage[data-theme] .cohost-nameplate{padding:9px 11px;flex-direction:row;align-items:center}
+.cohost-stage[data-theme] .cohost-nameplate strong{color:var(--overlay-text);font-size:clamp(11px,1.5vw,20px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cohost-stage[data-theme] .cohost-nameplate small{color:var(--overlay-text);opacity:.68;font-size:clamp(8px,.8vw,12px);white-space:nowrap}
+.cohost-stage[data-theme] .cohost-tile.active small{color:var(--overlay-accent);opacity:1}
+.cohost-stage[data-theme] .cohost-caption{min-height:0;padding:11px 14px;border-radius:var(--overlay-radius);background:var(--overlay-card);border-color:color-mix(in srgb,var(--overlay-accent) 35%,var(--overlay-card));color:var(--overlay-text);font-size:clamp(12px,2.1vw,var(--overlay-caption-size));display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.cohost-stage[data-theme="broadcast"] .cohost-tile,.cohost-stage[data-theme="broadcast"] .cohost-caption{border-radius:calc(var(--overlay-radius) * .45)}
+.cohost-stage[data-theme="broadcast"] .cohost-tile.active .cohost-nameplate{background:var(--overlay-accent)}
+.cohost-stage[data-theme="broadcast"] .cohost-tile.active .cohost-nameplate strong,.cohost-stage[data-theme="broadcast"] .cohost-tile.active .cohost-nameplate small{color:#07131a;opacity:1}
+.cohost-stage[data-theme="minimal"] .cohost-tile,.cohost-stage[data-theme="minimal"] .cohost-caption{border-color:transparent;box-shadow:none}
+.cohost-stage[data-theme="minimal"] .cohost-tile.active{border-color:var(--overlay-accent)}
+.cohost-stage[data-names="false"] .cohost-nameplate strong,.cohost-stage[data-status="false"] .cohost-nameplate small,.cohost-stage[data-names="false"][data-status="false"] .cohost-nameplate,.cohost-stage[data-captions="false"] .cohost-caption{display:none}
+.cohost-stage[data-motion="false"] .cohost-motion,.cohost-stage[data-motion="false"] .cohost-blink-layer{animation:none!important}
+.cohost-overlay-page[data-theme]{min-height:100vh;height:100vh;overflow:hidden;box-sizing:border-box;padding:8px;justify-items:center;align-items:center;background:transparent}
+.cohost-overlay-page[data-background="dark"]{background:radial-gradient(ellipse at 50% 40%,#193044,#070d16 74%)}
+.cohost-overlay-page[data-background="green"]{background:#00ff00}
+.cohost-overlay-page[data-background="blue"]{background:#0000ff}
+.cohost-overlay-page[data-anchor="top"]{align-items:start}
+.cohost-overlay-page[data-anchor="bottom"]{align-items:end}
+.cohost-overlay-page[data-anchor="left"]{justify-items:start}
+.cohost-overlay-page[data-anchor="right"]{justify-items:end}
+.cohost-overlay-page[data-theme][data-roster-count] .cohost-overlay-shell{--overlay-chrome:160px;width:min(calc(var(--overlay-width) - 16px),calc((100vh - var(--overlay-chrome) - var(--overlay-gap) * var(--overlay-rows)) / var(--overlay-rows) * var(--overlay-cols)));max-width:none;padding:0}
+.cohost-overlay-page[data-header="false"] .cohost-overlay-shell{--overlay-chrome:130px}
+.cohost-overlay-page[data-captions="false"] .cohost-overlay-shell{--overlay-chrome:105px}
+.cohost-overlay-page[data-header="false"][data-captions="false"][data-names="false"][data-status="false"] .cohost-overlay-shell{--overlay-chrome:30px}
+.cohost-overlay-page[data-header="false"] .cohost-header{display:none}
+.cohost-overlay-page[data-theme] .cohost-header{font-size:clamp(10px,1.4vw,18px);background:transparent;color:var(--overlay-text);padding:4px 0;overflow:hidden;text-shadow:0 2px 6px #000}
+.cohost-live-mark{font-size:.72em;letter-spacing:.11em;padding:5px 9px;border-radius:999px;background:#101c2d;color:var(--overlay-accent,#5ce8e2);white-space:nowrap}
+.cohost-overlay-page[data-theme] #overlayTitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cohost-overlay-page[data-theme] .cohost-stage{max-width:none;margin:5px auto 0}
+.cohost-overlay-page[data-theme] .cohost-stage[data-layout="column"] .cohost-nameplate{padding:3px 4px}
+.cohost-overlay-page[data-theme] .cohost-stage[data-layout="column"] .cohost-nameplate strong,.cohost-overlay-page[data-theme] .cohost-stage[data-layout="column"] .cohost-nameplate small{font-size:clamp(8px,1vh,13px)}
+
+.cohost-preview-frame{min-height:160px;max-height:420px;overflow:auto;padding:10px;border:1px solid #34475a;border-radius:10px;display:grid;place-items:center;background-color:#0d1520;background-image:repeating-conic-gradient(#1b2835 0% 25%,#111c28 0% 50%);background-size:16px 16px}
+.cohost-preview-frame[data-background="dark"]{background:#090e18}
+.cohost-preview-frame[data-background="green"]{background:#00ff00}
+.cohost-preview-frame[data-background="blue"]{background:#0000ff}
+.cohost-preview-frame[data-anchor="top"]{align-items:start}.cohost-preview-frame[data-anchor="bottom"]{align-items:end}.cohost-preview-frame[data-anchor="left"]{justify-items:start}.cohost-preview-frame[data-anchor="right"]{justify-items:end}
+.cohost-preview-scene{width:var(--preview-width,85%);min-width:0}
+.cohost-preview-title{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:clamp(10px,1.1vw,14px);font-weight:800;color:var(--overlay-text,#f4f9ff);text-shadow:0 2px 4px #000;overflow:hidden}
+.cohost-preview-title span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cohost-preview-frame[data-header="false"] .cohost-preview-title{display:none}
+.cohost-preview-scene .cohost-stage[data-layout="column"]{max-width:220px}
+.cohost-preview-scene .cohost-stage[data-theme] .cohost-nameplate{flex-wrap:wrap;padding:5px 7px}
+.cohost-preview-scene .cohost-stage[data-theme] .cohost-nameplate strong{font-size:clamp(10px,1.2vw,16px)}
+
+/* Rev52: explicit per-pose opacity is compatible with older OBS Chromium.
+   Keep a more visible jaw region while preserving the anchored portrait. */
+.cohost-portrait .cohost-talk-layer{opacity:var(--talk-opacity,0);mask-image:radial-gradient(ellipse 40% 29% at 50% var(--mouth-y),black 58%,black 74%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 40% 29% at 50% var(--mouth-y),black 58%,black 74%,transparent 100%);transition:opacity .035s linear}
+.cohost-portrait .cohost-rounded-layer{opacity:var(--rounded-opacity,0);transition:opacity .04s linear}
+.cohost-tile.paused-motion .cohost-talk-layer,.cohost-tile.paused-motion .cohost-rounded-layer{opacity:0}
+
+.custom-cohost-preview{width:120px;height:120px;object-fit:contain;border:1px solid #5ce8e2;border-radius:12px}.custom-avatar .cohost-portrait{object-fit:contain}.custom-avatar.speaking-motion .cohost-motion{outline:2px solid var(--overlay-accent);outline-offset:-2px}
+
+/* Fit the complete avatar scene, including portrait, names and captions. */
+.cohost-preview-frame{height:clamp(250px,55vh,420px);min-height:0;max-height:none;box-sizing:border-box;overflow:hidden;padding:10px}
+.cohost-preview-scene{display:flex;flex-direction:column;width:min(var(--preview-width,85%),100%);height:100%;min-height:0;max-height:100%;justify-content:center}
+.cohost-preview-title{flex:0 0 auto;min-height:25px}
+.cohost-preview-scene .cohost-stage[data-theme]{display:grid;grid-template-rows:repeat(var(--overlay-rows,1),minmax(0,1fr)) auto;flex:1;min-height:0;max-height:100%;max-width:none;margin:5px auto 0;gap:min(var(--overlay-gap,12px),8px)}
+.cohost-preview-scene .cohost-stage[data-layout="column"]{max-width:220px}
+.cohost-preview-scene .cohost-tile{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cohost-preview-scene .cohost-portrait{flex:1;min-height:0;aspect-ratio:auto;container-type:size}
+.cohost-preview-scene .cohost-portrait .cohost-motion{width:min(100cqw,100cqh);height:min(100cqw,100cqh);aspect-ratio:1;left:50%;top:50%;transform:translate(-50%,-50%) scale(.97);animation:fit-idle var(--drift-period) ease-in-out infinite}
+.cohost-preview-scene .cohost-tile.speaking-motion .cohost-motion{animation-name:fit-speaking}
+.cohost-preview-scene .cohost-nameplate{flex:0 0 auto;min-width:0;flex-wrap:nowrap!important;padding:4px 6px!important;gap:4px}
+.cohost-preview-scene .cohost-nameplate strong{min-width:0;font-size:clamp(9px,1.15vw,14px)!important}
+.cohost-preview-scene .cohost-nameplate small{font-size:clamp(7px,.75vw,10px)!important;letter-spacing:0}
+.cohost-preview-scene .cohost-caption{min-height:0;max-height:54px;padding:6px 8px!important;font-size:clamp(10px,1.6vw,16px)!important;-webkit-line-clamp:2}
+.cohost-preview-scene .cohost-stage[data-captions="false"]{grid-template-rows:repeat(var(--overlay-rows,1),minmax(0,1fr))}
+.cohost-overlay-page .cohost-portrait .cohost-motion{animation:overlay-fit-idle var(--drift-period) ease-in-out infinite;transform:translateY(-50%) scale(.97)}
+.cohost-overlay-page .cohost-tile.speaking-motion .cohost-motion{animation-name:overlay-fit-speaking}
+@keyframes fit-idle{0%,100%{transform:translate(-50%,-50%) scale(.96)}50%{transform:translate(-50%,-50%) scale(.98)}}
+@keyframes fit-speaking{0%,100%{transform:translate(-50%,-50%) scale(.97)}50%{transform:translate(-50%,-50%) scale(.99)}}
+@keyframes overlay-fit-idle{0%,100%{transform:translateY(-50%) scale(.96)}50%{transform:translateY(-50%) scale(.98)}}
+@keyframes overlay-fit-speaking{0%,100%{transform:translateY(-50%) scale(.97)}50%{transform:translateY(-50%) scale(.99)}}
+@media(prefers-reduced-motion:reduce){.cohost-portrait .cohost-motion{animation:none!important}}
+
+
+/* Height-bounded live scene. Every row reserves its own portrait and name
+   space, captions have a bounded text area, and tall images remain contained. */
+.cohost-overlay-page[data-theme][data-roster-count] .cohost-overlay-shell{width:min(calc(var(--overlay-width) - 16px),100%);height:100%;min-height:0;max-height:100%;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.cohost-overlay-page[data-theme] .cohost-header{flex:0 0 auto;min-height:0;max-height:40px}
+.cohost-overlay-page[data-theme] .cohost-stage[data-theme]{display:grid;grid-template-rows:repeat(var(--overlay-rows,1),minmax(0,1fr)) auto;flex:1;min-height:0;max-height:100%;gap:min(var(--overlay-gap,12px),8px);margin:4px auto 0;overflow:hidden}
+.cohost-overlay-page[data-theme] .cohost-stage[data-layout="column"]{max-width:320px}
+.cohost-overlay-page[data-theme] .cohost-stage[data-layout="focus"]{max-width:680px}
+.cohost-overlay-page[data-theme] .cohost-stage[data-captions="false"]{grid-template-rows:repeat(var(--overlay-rows,1),minmax(0,1fr))}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-tile{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-portrait,.cohost-preview-scene .cohost-stage[data-theme] .cohost-portrait{flex:1;min-height:0;aspect-ratio:auto;container-type:size}
+.cohost-overlay-page .cohost-portrait .cohost-motion,.cohost-preview-scene .cohost-portrait .cohost-motion{width:100%;height:100%;width:min(100cqw,100cqh);height:min(100cqw,100cqh);left:50%;top:50%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.97);animation:fit-idle var(--drift-period) ease-in-out infinite}
+.cohost-overlay-page .cohost-tile.speaking-motion .cohost-motion,.cohost-preview-scene .cohost-tile.speaking-motion .cohost-motion{animation-name:fit-speaking}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate{flex:0 0 auto;min-width:0;gap:4px;padding:4px 6px;flex-wrap:nowrap}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate strong{min-width:0;font-size:clamp(9px,1.25vw,18px)}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate small{flex-shrink:0;font-size:clamp(7px,.85vw,11px);letter-spacing:0}
+.cohost-overlay-page .cohost-stage[data-theme] .cohost-caption{min-height:0;max-height:min(72px,15vh);padding:6px 8px;font-size:clamp(10px,1.5vw,var(--overlay-caption-size));-webkit-line-clamp:2;overflow:hidden}
+@media(max-width:600px){.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate{padding:3px;gap:2px}.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate small{font-size:7px}.cohost-overlay-page .cohost-stage[data-theme] .cohost-nameplate strong{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.cohost-portrait .cohost-motion{animation:none!important}}

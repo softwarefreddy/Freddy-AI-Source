@@ -1,0 +1,9 @@
+pywebview==5.4
+piper-tts==1.9.2
+faster-whisper==1.1.1
+vosk==0.3.45
+sounddevice==0.5.1
+imageio-ffmpeg==0.6.0
+numpy==1.26.4
+pypdf==5.3.0
+Pillow==11.1.0

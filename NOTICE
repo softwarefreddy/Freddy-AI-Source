@@ -1,0 +1,22 @@
+Freddy AI public source review candidate
+
+The MIT licence applies only to Freddy-owned application source and new build
+scripts, documentation and geometric placeholder assets supplied here. It
+does not relicense third-party runtime libraries, model weights, voice packs,
+media engines, audio drivers, artwork or existing binaries. Those products
+retain their own licences and may have separate redistribution requirements.
+
+The original Freddy logo and six co-host artwork images/poses were deliberately
+replaced with original geometric placeholders for this review because their
+redistribution provenance has not been independently established. No legacy
+installer, driver, model weights, voice models, binary runtime, customer data,
+chat history, signing keys or tokens are included.
+
+Third-party dependency names and hashes are listed in requirements-win64.lock
+and build-requirements-win64.lock. The build downloads these packages
+independently. Proxy-tools 0.1.0 and srt 3.5.3 are source-only exceptions.
+Piper, ONNX, FFmpeg, Vosk, Whisper-related packages, Microsoft WebView2,
+Ollama and all optional engines have independent terms; before distributing
+any installer, compile a full SBOM and verify exact-version licence/NOTICE
+files and applicable source-distribution obligations. See SECURITY-REVIEW.md
+and SIGNING.md. No third-party code has been relicensed by this notice.
