@@ -1,0 +1,46 @@
+name: Windows source review build
+'on':
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/windows-candidate.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.10'
+          architecture: x64
+      - name: Verify exact reviewed source and build unsigned candidate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference='Stop'
+          $Python=(Get-Command python.exe -ErrorAction Stop).Source
+          $Nsis=Join-Path ${env:ProgramFiles(x86)} 'NSIS\makensis.exe'
+          $Work=(Get-Location).Path
+          foreach ($Line in Get-Content -LiteralPath 'SOURCE-SHA256SUMS.txt') {
+            if ($Line -notmatch '^([a-f0-9]{64})  (.+)$') { throw 'Invalid source manifest' }
+            $ExpectedHash=$Matches[1]
+            $Target=[IO.Path]::GetFullPath((Join-Path $Work $Matches[2]))
+            if (!$Target.StartsWith($Work+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)) { throw 'Invalid manifest path' }
+            if ((Get-FileHash -Algorithm SHA256 -LiteralPath $Target).Hash.ToLowerInvariant() -ne $ExpectedHash) { throw 'Source hash mismatch' }
+          }
+          & .\build.ps1 -Python $Python -MakeNsis $Nsis
+          if (!(Test-Path -LiteralPath 'dist\Freddy AI Source Candidate.exe' -PathType Leaf)) { throw 'Installer missing' }
+          Get-FileHash -Algorithm SHA256 -LiteralPath 'dist\Freddy AI Source Candidate.exe' | Out-File -Encoding utf8 'dist\SHA256.txt'
+      - name: Retain unsigned candidate only
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ai-source-review-unsigned
+          path: |
+            dist/Freddy AI Source Candidate.exe
+            dist/SHA256.txt
+          if-no-files-found: error
+          retention-days: 1
