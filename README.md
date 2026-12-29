@@ -1,9 +1,29 @@
 # Freddy AI
 
-Freddy AI is an independently developed, local-first voice assistant and
-creative dashboard from British Columbia, Canada. The project is intended
-to let people work with their own AI models, voice input, saved work,
-creative tools and customizable livestream co-hosts.
+**Your voice assistant. Your models. Your computer.**
+
+Freddy AI brings local AI chat, voice input, saved conversations, creative tools and custom livestream co-hosts into a single dashboard. It is independently developed in British Columbia, Canada.
+
+[Website](https://freddysoftware.com/) · [Download the public previews](https://github.com/softwarefreddy/softwarefreddy#downloads) · [Watch a demo](https://www.youtube.com/watch?v=7sa7YWJlYJs) · [Support Freddy](https://ko-fi.com/freddyai)
+
+## What Freddy AI is for
+
+- Talk to your own AI models, using voice or keyboard, and organise saved work.
+- Choose an installed voice and customise livestream co-host names, portraits and personalities.
+- Use the desktop AI on its own or pair it with [Freddy Stream Studio](https://github.com/softwarefreddy/Freddy-Stream-Studio-Source).
+- Try the [Android Home and Connect editions](https://github.com/softwarefreddy/softwarefreddy#freddy-ai-for-android-active-testing) if you prefer a phone.
+
+### Downloads for everyday testing
+
+The public previews and checksums are maintained in the main Freddy Software hub, not in this source repository.
+
+| Platform | Latest public preview |
+| --- | --- |
+| Windows x64 | [Freddy AI installer](https://github.com/softwarefreddy/softwarefreddy/releases/download/v1.0.0-preview.5/Freddy-AI-Setup.exe) |
+| Linux amd64 | [Freddy AI DEB](https://github.com/softwarefreddy/softwarefreddy/releases/download/v1.0.0-preview.5/Freddy-AI.deb) |
+| Windows update | [Manual update ZIP](https://github.com/softwarefreddy/softwarefreddy/releases/download/v1.0.0-preview.5/Freddy-AI-Windows-Update.zip) (not a signed Update Centre ZIP) |
+
+[Release notes](https://github.com/softwarefreddy/softwarefreddy/releases/tag/v1.0.0-preview.5) · [SHA-256 checksums](https://github.com/softwarefreddy/softwarefreddy/releases/download/v1.0.0-preview.5/SHA256SUMS.txt). Windows previews remain unsigned. Follow the [installation guide](https://github.com/softwarefreddy/softwarefreddy#getting-started); keep security protections enabled.
 
 ## Source review candidate — not a public installer release
 
