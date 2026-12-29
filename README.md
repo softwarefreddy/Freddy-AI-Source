@@ -6,6 +6,8 @@ Freddy AI brings local AI chat, voice input, saved conversations, creative tools
 
 [Website](https://freddysoftware.com/) · [Download the public previews](https://github.com/softwarefreddy/softwarefreddy#downloads) · [Watch a demo](https://www.youtube.com/watch?v=7sa7YWJlYJs) · [Support Freddy](https://ko-fi.com/freddyai)
 
+![Illustrated Freddy AI feature overview: voice, local model, conversation and custom co-hosts](freddy-ai-overview.svg)
+
 ## What Freddy AI is for
 
 - Talk to your own AI models, using voice or keyboard, and organise saved work.
